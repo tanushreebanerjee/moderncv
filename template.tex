@@ -1,60 +1,83 @@
 %% start of file `cv_tbanerjee.tex'.
+%% 2026-12 restyle to match tanushreebanerjee.github.io and the GeoFix page: Helvetica-style sans, near-black text, gray dates,
+%% hairline rules, one blue accent (#0066CC) for links. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
 
-\documentclass[10pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+\documentclass[10pt,letterpaper,sans]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{blue}
 
-\moderncvcolor{burgundy}                           % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'; for contemporary style use 'cerulean'
-\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'banking', 'oldstyle', 'fancy' and 'contemporary'
-
-% adjust the page margins
-\usepackage[scale=0.91]{geometry}
-
-% for handling unicode input
-\usepackage[utf8]{inputenc}
-
-% font loading
-\ifxetexorluatex
-  \usepackage{fontspec}
-  \usepackage{unicode-math}
-  \defaultfontfeatures{Ligatures=TeX}
-  \setmainfont{Latin Modern Roman}
-  \setsansfont{Latin Modern Sans}
-  \setmonofont{Latin Modern Mono}
-  \setmathfont{Latin Modern Math}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
-\fi
-
-% document language
+\usepackage[scale=0.86]{geometry}
 \usepackage[english]{babel}
 
+% fonts: TeX Gyre Heros (a free Helvetica) by file name, so it works in any TeX distribution
+\ifxetexorluatex
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{tgheros}
+  \renewcommand*{\familydefault}{\sfdefault}
+\fi
+
+% colors (same values as the website)
+\definecolor{ink}{HTML}{1D1D1F}
+\definecolor{muted}{HTML}{6E6E73}
+\definecolor{hair}{HTML}{D2D2D7}
+\definecolor{accent}{HTML}{0066CC}
+\colorlet{color0}{ink}
+\colorlet{color1}{ink}
+\colorlet{color2}{muted}
+\colorlet{firstnamecolor}{ink}
+\colorlet{lastnamecolor}{ink}
+\colorlet{titlecolor}{muted}
+\colorlet{addresscolor}{muted}
+\colorlet{sectioncolor}{ink}
+\colorlet{subsectioncolor}{muted}
+\colorlet{bodyrulecolor}{hair}
+\colorlet{hintstylecolor}{muted}
+\renewcommand*{\namefont}{\fontsize{30}{32}\bfseries}
+\renewcommand*{\titlefont}{\large}
+\renewcommand*{\sectionfont}{\Large\bfseries}
+\renewcommand*{\subsectionfont}{\large\mdseries}
+
+% show the GeoFix entry only once the arXiv paper is public: set to \showgeofixtrue then
+\newif\ifshowgeofix
+\showgeofixfalse
+
 % personal data
-\name{\huge TANUSHREE}{\huge BANERJEE}
-% \title{\large Incoming CS PhD Student at the University of Maryland}
+\name{Tanushree}{Banerjee}
+\title{PhD Student in Computer Science, University of Maryland}
 \email{tbanerje@umd.edu}
 \homepage{tanushreebanerjee.github.io}
-% \phone[mobile]{+1~(609)~240-5334}
+\collectionadd[googlescholar]{socials}{\href{https://scholar.google.com/citations?user=3LkS7WkAAAAJ}{Google Scholar}}
+\social[github]{tanushreebanerjee}
 \social[linkedin]{tanushreebanerjee1}
 
-% customize bibliography
+% PDF metadata and blue links (runs after moderncv's own hyperref setup)
+\AtEndPreamble{\hypersetup{
+  colorlinks = true, urlcolor = accent, linkcolor = accent, citecolor = accent,
+  pdftitle = {Tanushree Banerjee: Curriculum Vitae},
+  pdfauthor = {Tanushree Banerjee},
+  pdfsubject = {CV of Tanushree Banerjee, PhD student in computer vision and graphics at the University of Maryland},
+  pdfkeywords = {Tanushree Banerjee, CV, computer vision, computer graphics, 3D vision, neural rendering, Gaussian splatting, diffusion models, inverse rendering, University of Maryland, Princeton}}}
+
+\setlength{\hintscolumnwidth}{2.35cm}
 \renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
 
 \begin{document}
 
 \makecvtitle
-\vspace{-2em}
+\vspace{-2.5em}
 
-% Include modular sections
+\input{cv_sections/interests}
 \input{cv_sections/education}
 \input{cv_sections/research}
 \input{cv_sections/publications}
 \input{cv_sections/awards}
+\input{cv_sections/service}
 \input{cv_sections/skills}
 \input{cv_sections/teaching}
-
-% Optional: publications from BibTeX
-\nocite{*}
-\bibliographystyle{plain}
-% \bibliography{publications}
 
 \end{document}
