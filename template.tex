@@ -6,7 +6,7 @@
 \moderncvstyle{classic}
 \moderncvcolor{blue}
 
-\usepackage[scale=0.75]{geometry}
+\usepackage[hscale=0.75,top=0.8in,bottom=0.85in,footskip=0.4in]{geometry}
 \usepackage[english]{babel}
 
 % fonts: TeX Gyre Heros (a free Helvetica) by file name, so it works in any TeX distribution
@@ -37,10 +37,47 @@
 \colorlet{subsectioncolor}{muted}
 \colorlet{bodyrulecolor}{hair}
 \colorlet{hintstylecolor}{muted}
-\renewcommand*{\namefont}{\fontsize{30}{32}\bfseries}
-\renewcommand*{\titlefont}{\large}
-\renewcommand*{\sectionfont}{\Large\bfseries}
-\renewcommand*{\subsectionfont}{\large\mdseries}
+\renewcommand*{\namefont}{\fontsize{28}{30}\bfseries}
+\renewcommand*{\titlefont}{\normalsize}
+\renewcommand*{\sectionfont}{\fontsize{13.5}{16}\bfseries}
+\renewcommand*{\subsectionfont}{\small\bfseries}
+\renewcommand*{\hintfont}{\small}
+\renewcommand*{\addressfont}{\small\upshape}
+\renewcommand*{\pagenumberfont}{\footnotesize\upshape}
+
+% 2026-12 layout (Apple-style): headings flush left over a hairline rule (no gray bars), no italics, text set ragged right
+% without hyphenation, the same gap after every entry, and no heading left alone at the bottom of a page.
+\usepackage{needspace}
+\usepackage{ragged2e}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\makeatletter
+\newcommand*{\cvgap}{.7em}% space after every entry
+\RenewDocumentCommand{\section}{sm}{%
+  \par\addvspace{1.6ex}\needspace{6\baselineskip}%
+  \phantomsection{}\addcontentsline{toc}{section}{#2}%
+  \noindent{\sectionfont\color{ink}#2}\par\nobreak\vspace{.55ex}%
+  {\color{hair}\hrule height .4pt}\par\nobreak\addvspace{1.1ex}\@afterheading}
+\RenewDocumentCommand{\subsection}{sm}{%
+  \par\addvspace{.6ex}\needspace{4\baselineskip}%
+  \phantomsection{}\addcontentsline{toc}{subsection}{#2}%
+  \cvitem[0ex]{}{\strut\subsectionfont\color{muted}#2}%
+  \par\nobreak\addvspace{.45ex}\@afterheading}
+\renewcommand*{\cvitem}[3][\cvgap]{%
+  \begin{tabular}{@{}p{\hintscolumnwidth}@{\hspace{\separatorcolumnwidth}}p{\maincolumnwidth}@{}}%
+    \raggedleft\hintstyle{#2} &{\RaggedRight #3}%
+  \end{tabular}%
+  \par\addvspace{#1}}
+\renewcommand*{\cventry}[7][\cvgap]{%
+  \cvitem[#1]{#2}{%
+    {\bfseries#3}%
+    \ifthenelse{\equal{#4}{}}{}{, #4}%
+    \ifthenelse{\equal{#5}{}}{}{, #5}%
+    \ifthenelse{\equal{#6}{}}{}{, #6}%
+    \strut%
+    \ifx&#7&%
+    \else{\newline{}\begin{minipage}[t]{\linewidth}\RaggedRight\small\leavevmode\color{ink2}#7\end{minipage}}\fi}}
+\makeatother
+\definecolor{ink2}{HTML}{424245}
 
 % show the GeoFix entry only once the arXiv paper is public: set to \showgeofixtrue then
 \newif\ifshowgeofix
